@@ -6,7 +6,8 @@
 * Write a GPIO Library
 * Get writeChar working
 * Write writeChar in assembly
-* Get the Compiler working on Mac (Lance)
 
 
 # Things Done 
+
+* Get the Compiler working on Mac (Lance)
