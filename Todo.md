@@ -3,11 +3,11 @@
 * Write an LED Library (Rachel)
 * Write the Mbox Library
 * Write a String Library
-* Write a GPIO Library
+* Write a GPIO Library (Lance)
 * Get writeChar working
 * Write writeChar in assembly
 
 
 # Things Done 
 
-* Get the Compiler working on Mac (Lance)
+* Get the compiler working on Mac
