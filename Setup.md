@@ -12,3 +12,11 @@
 * Add the following line to your bashrc: `export PATH=$PATH:/usr/local/gcc_arm/gcc-arm-none-eabi-5_4-2016q3/bin/`
 * Refresh bash config: `source ~/.bashrc`
 * Verify that the following command successfully executes: `arm-none-eabi-gcc --version`
+
+### Ubuntu / Debian Installation:
+
+* Run: `sudo apt-get install arm-none-eabi-gcc`
+
+### Fedora Installation:
+
+* Run: `sudo yum install arm-none-eabi-gcc`
