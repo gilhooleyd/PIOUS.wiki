@@ -1,8 +1,8 @@
 Welcome to the PIOUS wiki!
 
-# Tools to Compile 
+# How to get started
 
-* [Arm Embedded Compiler](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads)
+* See [Setup](https://github.com/gilhooleyd/PIOUS/wiki/Setup)
 
 # Links to Documentation
 
