@@ -16,3 +16,5 @@ Welcome to the PIOUS wiki!
 
 * [C - Example with GPU, MMU, and Kernel relocating](https://github.com/brianwiddas/pi-baremetal)
 * [ASM - Baking Pi](http://www.cl.cam.ac.uk/projects/raspberrypi/tutorials/os/index.html)
+* [Valvers - Example with interrupts, and good Mbox / GPIO modules](https://github.com/BrianSidebotham/arm-tutorial-rpi/tree/master/part-5/armc-016)
+  - [Corresponding Tutorial](http://www.valvers.com/open-software/raspberry-pi/step01-bare-metal-programming-in-cpt1/)
