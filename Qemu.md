@@ -19,6 +19,8 @@ In order to run the code navigate to `/vagrant` on the Ubuntu image and run `sou
 The command `make q-all` will generate the QEMU kernel image.
 The command `run qemu/kernel.bin` will run kernel image and display output.
 
+The shortcut `Control-A, X` exits QEMU.
+
 ## Running the code with GDB 
 
 The command `run-gdb` will start the kernel image with a GDB server. You can connect to this server by running the following commands
