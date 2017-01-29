@@ -18,3 +18,7 @@ Welcome to the PIOUS wiki!
 * [ASM - Baking Pi](http://www.cl.cam.ac.uk/projects/raspberrypi/tutorials/os/index.html)
 * [Valvers - Example with interrupts, and good Mbox / GPIO modules](https://github.com/BrianSidebotham/arm-tutorial-rpi/tree/master/part-5/armc-016)
   - [Corresponding Tutorial](http://www.valvers.com/open-software/raspberry-pi/step01-bare-metal-programming-in-cpt1/)
+
+# QEMU Examples
+
+* https://balau82.wordpress.com/2010/02/28/hello-world-for-bare-metal-arm-using-qemu/
