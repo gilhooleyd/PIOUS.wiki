@@ -32,7 +32,3 @@ target remote localhost:1234
 breakpoint c_entry
 continue
 ```
-
-# Helpful Links 
-
-* https://balau82.wordpress.com/2010/02/28/hello-world-for-bare-metal-arm-using-qemu/
