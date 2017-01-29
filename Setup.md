@@ -22,20 +22,6 @@
 * Run: `sudo yum install arm-none-eabi-gcc`
 
 <br>
-# Compiling and Running the OS
-
-### Compiling:
-
-* Verify that all packages under the 'Compilation Tools' section above are installed on your machine
-* `cd` into the root directory for the project (`Makefile` should be in the current directory)
-* Run `make`
-* Verify that `kernel7.img` has been built
-
-### Other Makefile Options:
-
-### Running on a Pi:
-
-<br>
 # QEMU
 
 ## Getting Started
@@ -72,3 +58,17 @@ target remote localhost:1234
 breakpoint c_entry
 continue
 ```
+
+<br>
+# Compiling and Running the OS
+
+### Compiling:
+
+* Verify that all packages under the 'Compilation Tools' section above are installed on your machine
+* `cd` into the root directory for the project (`Makefile` should be in the current directory)
+* Run `make`
+* Verify that `kernel7.img` has been built
+
+### Other Makefile Options:
+
+### Running on a Pi:
