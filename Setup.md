@@ -113,17 +113,16 @@ After you've made a change to the kernel, unplug the power cable, eject the SD C
 
 First, start up your virtual image with `vagrant up`, then log into it with `vagrant ssh`.
 
-In order to run the code navigate to `/vagrant` on the Ubuntu image and run `source commands.sh`.
 The command `make qemu` will generate the QEMU kernel image.
-The command `run kernel.bin` will run kernel image and display output.
+The command `run-qemu kernel.elf` will run the kernel image and display output.
 
 Press `Control-A, X` to exit QEMU.
 
 #### Running with QEMU GDB 
 
-The command `run-gdb` will start the kernel image with a GDB server. To connect to this server, open another terminal window, and `vagrant ssh` into the virtual image, then run the following commands:
+The command `run-qemu-gdb` will start the kernel image with a GDB server. To connect to this server, open another terminal window, and `vagrant ssh` into the virtual image, then run the following commands:
 ```
-arm-none-eabi-gdb
+gdb
 file /vagrant/kernel.elf
 target remote localhost:1234
 
