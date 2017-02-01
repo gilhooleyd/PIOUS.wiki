@@ -90,10 +90,9 @@ Otherwise the Ubuntu image will constantly be running on the background of your 
 ### Other Makefile Options:
 
 The Makefile supports the following commands:
- * `make all`: Same as `make`, builds `pi`, `qemu`, and `test` targets
+ * `make all`: Same as `make`, builds `pi`, `qemu` targets
  * `make pi`: Builds for Raspberry Pi 2 target. Generates `kernel7.img`
  * `make qemu`: Builds for QEMU Emulator target. Generates `kernel.elf`
- * `make test`: Builds `test` executable
  * `make depend`: Builds dependency files
  * `make clean`: Removes all build files
 
