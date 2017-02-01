@@ -85,14 +85,14 @@ Otherwise the Ubuntu image will constantly be running on the background of your 
 * Verify that all packages under the 'Compilation Tools' section above are installed on your machine
 * `cd` into the root directory for the project (`Makefile` should be in the current directory)
 * Run `make`
-* Verify that `kernel7.img` and `kernel.bin` have been built
+* Verify that `kernel7.img` and `kernel.elf` have been built
 
 ### Other Makefile Options:
 
 The Makefile supports the following commands:
  * `make all`: Same as `make`, builds `pi`, `qemu`, and `test` targets
  * `make pi`: Builds for Raspberry Pi 2 target. Generates `kernel7.img`
- * `make qemu`: Builds for QEMU Emulator target. Generates `kernel.bin` and `kernel.elf`
+ * `make qemu`: Builds for QEMU Emulator target. Generates `kernel.elf`
  * `make test`: Builds `test` executable
  * `make depend`: Builds dependency files
  * `make clean`: Removes all build files
