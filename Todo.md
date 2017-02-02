@@ -1,13 +1,14 @@
-# Things to Do
+## Kernel
+* Write a String library
+* Write a Print library
+* Write a Time library
+* Write a Synchronization library
+* Set up Memory / Paging
 
-* Write an LED Library (Rachel)
-* Write the Mbox Library
-* Write a String Library
-* Write a GPIO Library (Lance)
-* Get writeChar working
-* Write writeChar in assembly
+## Pi:
+* Write a GPIO library
+* Write an LED driver (Rachel)
 
-
-# Things Done 
-
-* Get the compiler working on Mac
+## QEMU
+* Finish the keyboard driver
+* Setup interrupts
