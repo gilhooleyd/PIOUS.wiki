@@ -6,6 +6,7 @@ To run the OS on a Raspberry Pi, you need to:
  * Install the [Arm Embedded Compiler](https://github.com/gilhooleyd/PIOUS/wiki/Setup#arm-embedded-compiler)
 
 To run on the QEMU emulator, you need to:
+ * Install [Vagrant](https://github.com/gilhooleyd/PIOUS/wiki/Setup#vagrant)
  * Set up [QEMU](https://github.com/gilhooleyd/PIOUS/wiki/Setup#qemu)
 
 <br>
@@ -60,12 +61,17 @@ disable_l2cache=0
 * Run: `sudo yum install arm-none-eabi-gcc`
 
 <br>
+## [Vagrant](https://www.vagrantup.com/downloads.html)
+
+Download the appropriate package and follow the instructions to install it on your machine.
+
+<br>
 ## QEMU
 
 ### Getting Started
 
 To get started download the repository to your choice. You will need to install [Vagrant](https://www.vagrantup.com/downloads.html) which is a lightweight wrapper for virtual box.
-One vagrant is installed, migrate to the directory where you have downloaded the code. 
+Once vagrant is installed, migrate to the directory where you have downloaded the code. 
 Run the following command to create an Ubuntu image with the compiling toolchain built in:
 
 `vagrant up`
@@ -78,11 +84,11 @@ When you are done working on the project, remember to run `vagrant halt` in the 
 Otherwise the Ubuntu image will constantly be running on the background of your computer. 
 
 <br>
-## Compiling and Running the OS
+# Compiling and Running the OS
 
 ### Compiling:
 
-* Verify that all packages under the 'Compilation Tools' section above are installed on your machine
+* Verify that you have performed all steps for your target in the 'What do I have to do' section above
 * `cd` into the root directory for the project (`Makefile` should be in the current directory)
 * Run `make`
 * Verify that `kernel7.img` and `kernel.elf` have been built
