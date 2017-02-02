@@ -16,11 +16,25 @@ Finally the `build_pi` and `build_qemu` directories hold the intermediate build 
 
 ### Makefile
 
+Our Makefile is also (loosely) modeled on the Makefiles for the Linux kernel project, and leverages several of `make`'s more advanced features. For further reading on how to properly construct Makefiles, we recommend browsing through the [Make Manual](https://www.gnu.org/software/make/manual/html_node/index.html)
+
+The first section of the Makefile defines variables that the user can modify to customize how the project gets built. The `?=` operator sets the variable only if it is not already defined, so the first line of our Makefile sets a default value for `ARMGNU` if the user does not already provide one. The next four lines define the compiler options to use when building from `.c` or `.s` files for each architecture. The ARM architecture variables are used when building for the Raspberry Pi, and the x86 architecture variables are used when building for QEMU. The next six lines define where the source/build files are kept. Finally, the `PI_SRC` and `QEMU_SRC` variables all of the source files needed to build a particular target. **NOTE:** After writing a new driver or kernel feature, the corresponding `.c` or `.s` files must be added to the appropriate `SRC` variable(s), or it will not get linked in while building.
+
+The next section of the Makefile defines intermediate variables that are calculated from the user-defined variables above. It is not recommended to change these unless you know what you are doing. The `INTER` variables are intermediate variables that determine all the `.o` files that need to be built. To do this, it simply replaces the `.c` and `.s` extensions of all the source files with `.o`. The `BUILD_OBJS` variables calculate the actual location of the object files, by prepending the corresponding build directory. The `TARGET` variables define where the alternate kernel build files will be located.
+
+The next section defines the runnable `make` commands. The [`.PHONY` label](https://www.gnu.org/software/make/manual/html_node/Phony-Targets.html) indicates that the following targets are not associated with any resultant files, and should be run from scratch every time the command is executed. The commands themselves should be self-explanatory.
+
+Next are the recipes that generate the target output files. The first line of each recipe uses a version of `ld`, the linker, to link the object files and use the architecture specific linkscript, saving the result as a kernel `.elf` file. This file is then used to generate other versions of the kernel, which are helpful for running / debugging.
+
+The next section creates and includes and the [dependency file](https://www.gnu.org/software/make/manual/html_node/Automatic-Prerequisites.html) for each build target. Since we are using static pattern rules (see next section) to build our object files, we need to generate the dependencies for each source file independently (otherwise, `make` has no idea when an object file needs to be rebuilt). Each depend recipe uses the appropriate `gcc` to build the depend file, then performs some text replacement with `sed` to prepend the correct build directory to the object files. The `-include` line then inserts the lines from the depend files into the Makefile and executes them. Since we labeled these files as PHONY targets, they will be re-built each time the Makefile is used (which is what we want).
+
+The next section uses [static pattern rules](https://www.gnu.org/software/make/manual/html_node/Static-Usage.html) to generate required object files. Since the object files are separated by build target, we can use their output directory to determine which compiler / flags to use. Since we need the build directory to exist before we create the object file, we list it as an [order-only dependency](https://www.gnu.org/software/make/manual/html_node/Prerequisite-Types.html), by placing it after the pipe symbol (|).
+
+Finally, the last section lists the build directory recipes, which create the required directories if they do not already exist.
+
 ### Vagrantfile
 
 ### commands.sh
-
-### Output files
 
 ## Architecture specific files
 
