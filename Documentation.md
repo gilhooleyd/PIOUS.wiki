@@ -16,7 +16,7 @@ Finally the `build_pi` and `build_qemu` directories hold the intermediate build 
 
 ### Makefile
 
-Our Makefile is also (loosely) modeled on the Makefiles for the Linux kernel project, and leverages several of `make`'s more advanced features. For further reading on how to properly construct Makefiles, we recommend browsing through the [Make Manual](https://www.gnu.org/software/make/manual/html_node/index.html)
+Our Makefile is also (loosely) modeled on the Makefiles for the Linux kernel project, and leverages several of `make`'s more advanced features. For further reading on how to properly construct Makefiles, we recommend browsing through the [Make Manual](https://www.gnu.org/software/make/manual/html_node/index.html).
 
 The first section of the Makefile defines variables that the user can modify to customize how the project gets built. The `?=` operator sets the variable only if it is not already defined, so the first line of our Makefile sets a default value for `ARMGNU` if the user does not already provide one. The next four lines define the compiler options to use when building from `.c` or `.s` files for each architecture. The ARM architecture variables are used when building for the Raspberry Pi, and the x86 architecture variables are used when building for QEMU. The next six lines define where the source/build files are kept. Finally, the `PI_SRC` and `QEMU_SRC` variables all of the source files needed to build a particular target. **NOTE:** After writing a new driver or kernel feature, the corresponding `.c` or `.s` files must be added to the appropriate `SRC` variable(s), or it will not get linked in while building.
 
@@ -34,7 +34,15 @@ Finally, the last section lists the build directory recipes, which create the re
 
 ### Vagrantfile
 
+[Vagrant](https://www.vagrantup.com/docs/) is a lightweight wrapper for [VirtualBox](https://www.virtualbox.org/wiki/VirtualBox) that enables easy setup of virtual work environments. The Vagrantfile our project uses creates a virtual environment with all necessary packages installed, so all you have to do is start and log into it.
+
+The first half of the Vagrantfile configures an Ubuntu 14.04 image to be logged into via `ssh` using X-forwarding. The box uses port 2223 for port-forwarding, and the project directory is mounted to the default location, `/vagrant`, on the virtual environment. This means that changes you make to the project on your local machine will appear in the virtual environment you `ssh`ed into (and vice-versa).
+
+The second half of the Vagrantfile provisions the environment, which installs the packages necessary for compilation, and also moves into the correct directory for convenience.
+
 ### commands.sh
+
+This file holds bash aliases for common commands. Currently, it only holds `run-qemu` which starts up the QEMU emulator with a provided kernel `.elf` file, and `run-qemu-gdb`, which starts a gdb server for debugging the kernel.
 
 ## Architecture specific files
 
