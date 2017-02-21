@@ -1,5 +1,6 @@
 # Links to Documentation
 
+* [Helpful OS Book](http://littleosbook.github.io/#compiling-the-operating-system)
 * [VideoCore Mailboxes](https://github.com/raspberrypi/firmware/wiki)
 * [Elinux Mailbox Description](http://elinux.org/RPi_Framebuffer)
 * [Bare Metal Forum Overview](https://www.raspberrypi.org/forums/viewtopic.php?f=72&t=72260)
