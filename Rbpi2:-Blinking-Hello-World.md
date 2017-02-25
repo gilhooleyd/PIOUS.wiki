@@ -19,3 +19,40 @@ We call these MMIO addresses because they interact with Input and Output of the 
 All of the IOs on a System on a Chip (SoC) are known as peripherals. 
 What each MMIO address does is located in a peripheral document and this is released for individual SoCs by the company that created the chip.
 The [Raspberry Pi](https://www.raspberrypi.org/wp-content/uploads/2012/02/BCM2835-ARM-Peripherals.pdf) and [Raspberry Pi 2](https://www.raspberrypi.org/wp-content/uploads/2012/02/BCM2835-ARM-Peripherals.pdf) Peripherals were released by the company [Broadcom](https://www.broadcom.com/) and are available for anyone to look at.
+
+# The LED registers
+
+The Raspberry Pi 2 has the following information
+
+    PERIPHERAL_BASE = 0x3F000000
+    GPFSEL3         = 0x0C
+    GPFSEL4         = 0x10
+    GPSET1          = 0x20
+    GPCLR1          = 0x2C
+    ACT_LED         = 47
+    PWR_LED         = 35
+
+## Setting the GPIO Functions
+
+The ``GPFSEL`` registers are defined by the peripheral document (p90) to "define the operations of the 54 General Purpose IO pins".
+These General Purpose IO (GPIO) pins are the pins located on the side of the Raspberry Pi.
+For the Pi2 the ``ACT`` led (Green) is tied to the 47th GPIO pin and the ``PWR`` led (Red) is tied to the 35th pin.
+The function of the GPIO pin needs to be acting as an output, because we are **outputting** power to the led.
+We can see from the docs that each GPIO pin has a 3 bit value for the function and that ``0b001`` is output.
+
+## Setting the GPIO Values
+
+Now that the Pi is configured to use the GPIO pins as outputs, we can use the lights!
+* The Pi sends a high voltage when a 1 is written to the GP Set register.
+* The Pi sends a low voltage when a 1 is written to the GP Clear Register.
+The Clear and Set registers are configured so that each bit corresponds to that numbered GPIO pin.
+Each register is 32 bits long, so to write to 35 and 47 we will need to write to GPCLR1 and GPSET1
+(register 1 contains GPIOs 33-64).
+
+    // turn both LEDs on
+    PUT32(GPSET1, 1<<(ACT_LED - 32));
+    PUT32(GPCSET1, 1<<(PWR_LED - 32));
+    
+    // turn both LEDs off
+    PUT32(GPCLR1, 1<<(ACT_LED - 32));
+    PUT32(GPCLR1, 1<<(PWR_LED - 32));
