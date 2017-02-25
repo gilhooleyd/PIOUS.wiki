@@ -48,6 +48,21 @@ This file holds bash aliases for common commands. Currently, it only holds `run-
 
 ### linker
 
+The [linker script](https://sourceware.org/binutils/docs/ld/Scripts.html) tells the [linker](https://sourceware.org/binutils/docs/ld/) how to arrange memory for the kernel. In more extreme cases, you can also have a linker script specify how to link files together or set output formats, but for our purposes, we only need the most basic commands.
+
+The first command, `ENTRY`, establishes the entry point for the kernel, which is the code the kernel will run first upon startup. This can be set to either a C function, or an assembly label, however the latter is recommended, as it is easier to perform the initial setup in assembly than in C. In our scripts, we set it to the `_start` label, which we define in `boot.s`.
+
+The remainder of the script defines the layout of the kernel sections. The special symbol, `.`, refers to the location counter, which keeps track of the current address as we layout the sections in memory. The location counter is automatically updated each time we specify a section, so we do not need to set it explicitly after giving it an initial value.
+
+The first line provides an initial value for the location counter, which specifies where in memory to start placing kernel sections. We also establish a `__start` and later an `__end` label, which hold the start/end addresses of the kernel.
+
+Next we define the `.text` section, which holds the kernel source code. We set this section (and the others) to be aligned on a 4 Kilobyte boundary with 4 Kilobyte blocks; we do this because some modules rely on byte alignments to work properly, and because doing so keeps our product consistent with other kernels. We then include place `.text` section data at that location, using `KEEP` to ensure our `boot.s` file is placed first. Finally, we also define `__text_start` and `__text_end` labels, in case knowing the start/end address of the text section proves useful to us later.
+
+The other sections are defined similarly, and are explained below:
+ * `rodata`: Holds the read-only data.
+ * `data`: Holds the static or global variables with pre-initialized values.
+ * `bss`: Holds the static or global variables with uninitialized values (are set to 0).
+
 ### boot.s
 
 ## Kernel
