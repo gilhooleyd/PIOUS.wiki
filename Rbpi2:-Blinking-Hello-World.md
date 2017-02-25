@@ -25,13 +25,15 @@ The [Raspberry Pi](https://www.raspberrypi.org/wp-content/uploads/2012/02/BCM283
 The Raspberry Pi 2 has the following information
 
     PERIPHERAL_BASE = 0x3F000000
-    GPFSEL3         = 0x0C
-    GPFSEL4         = 0x10
-    GPSET1          = 0x20
-    GPCLR1          = 0x2C
+    GPBASE          = 0x  200000
+    GPFSEL3         = 0x      0C
+    GPFSEL4         = 0x      10
+    GPSET1          = 0x      20
+    GPCLR1          = 0x      2C
     ACT_LED         = 47
     PWR_LED         = 35
 
+To Access the General Purpose Set Register 1 (GPSET1) you must calculate ``PERIPHERAL_BASE + GPBASE + GPSEL1 = 0x3F200020``
 ## Setting the GPIO Functions
 
 The ``GPFSEL`` registers are defined by the peripheral document (p90) to "define the operations of the 54 General Purpose IO pins".
