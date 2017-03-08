@@ -1,12 +1,15 @@
 # What do I have to do?
 
+The first thing to do is install [Vagrant](https://github.com/gilhooleyd/PIOUS/wiki/Setup#vagrant), which is 
+a lightweight wrapper around virtual box. We have set up a Vagrant file to automatically install the packages
+that you will need in a lightweight environment.
+
 To run the OS on a Raspberry Pi, you need to:
  * Set up your [Hardware](https://github.com/gilhooleyd/PIOUS/wiki/Setup#pi-hardware-setup)
  * Set up your [SD Card](https://github.com/gilhooleyd/PIOUS/wiki/Setup#pi-sd-card-setup)
- * Install the [Arm Embedded Compiler](https://github.com/gilhooleyd/PIOUS/wiki/Setup#arm-embedded-compiler)
+ * Install 
 
 To run on the QEMU emulator, you need to:
- * Install [Vagrant](https://github.com/gilhooleyd/PIOUS/wiki/Setup#vagrant)
  * Set up [QEMU](https://github.com/gilhooleyd/PIOUS/wiki/Setup#qemu)
 
 <br>
@@ -39,34 +42,9 @@ disable_l2cache=0
  * After you build the OS, copy over the `kernel7.img` file to update it
 
 <br>
-## [Arm Embedded Compiler](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads)
+## Vagrant
 
-### Mac Installation:
-
-* Download the Mac 64bit version of the ARM toolchain from the above link
-* Create a directory for the toolchain: `mkdir /usr/local/gcc_arm`
-* Move tarball into the directory: `mv ~/Downloads/gcc-arm-none-eabi-5_4-2016q3-20160926-mac,-d-,tar.bz2 /usr/local/gcc_arm/`
-* Untar the toolchain: `cd /usr/local/gcc_arm && tar -xzf gcc-arm-none-eabi-5_4-2016q3-20160926-mac,-d-,tar.bz2`
-* Delete the tarball: `rm gcc-arm-none-eabi-5_4-2016q3-20160926-mac,-d-,tar.bz2`
-* Add the following line to your bashrc: `export PATH=$PATH:/usr/local/gcc_arm/gcc-arm-none-eabi-5_4-2016q3/bin/`
-* Refresh bash config: `source ~/.bashrc`
-* Verify that the following command successfully executes: `arm-none-eabi-gcc --version`
-
-### Ubuntu / Debian Installation:
-
-* Run: `sudo apt-get install arm-none-eabi-gcc`
-
-### Fedora Installation:
-
-* Run: `sudo yum install arm-none-eabi-gcc`
-
-<br>
-## [Vagrant](https://www.vagrantup.com/downloads.html)
-
-Download the appropriate package and follow the instructions to install it on your machine.
-
-<br>
-## QEMU
+Download the Vagrant from [here](https://www.vagrantup.com/downloads.html) and follow the instructions to install it on your machine. Next follow the instructions in Getting Started.
 
 ### Getting Started
 
