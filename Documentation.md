@@ -56,7 +56,7 @@ The remainder of the script defines the layout of the kernel sections. The speci
 
 The first line provides an initial value for the location counter, which specifies where in memory to start placing kernel sections. We also establish a `__start` and later an `__end` label, which hold the start/end addresses of the kernel.
 
-Next we define the `.text` section, which holds the kernel source code. We set this section (and the others) to be aligned on a 4 Kilobyte boundary with 4 Kilobyte blocks; we do this because some modules rely on byte alignments to work properly, and because doing so keeps our product consistent with other kernels. We then include place `.text` section data at that location, using `KEEP` to ensure our `boot.s` file is placed first. Finally, we also define `__text_start` and `__text_end` labels, in case knowing the start/end address of the text section proves useful to us later.
+Next we define the `.text` section, which holds the kernel source code. We set this section (and the others) to be aligned on a 4 Kilobyte boundary with 4 Kilobyte blocks; we do this because some modules rely on byte alignments to work properly, and because doing so keeps our product consistent with other kernels. We then place `.text` section data at that location, using `KEEP` to ensure our `boot.s` file is placed first. Finally, we also define `__text_start` and `__text_end` labels, in case knowing the start/end address of the text section proves useful to us later.
 
 The other sections are defined similarly, and are explained below:
  * `rodata`: Holds the read-only data.
