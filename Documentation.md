@@ -48,7 +48,7 @@ This file holds bash aliases for common commands. Currently, it only holds `run-
 
 ### linker
 
-The [linker script](https://sourceware.org/binutils/docs/ld/Scripts.html) tells the [linker](https://sourceware.org/binutils/docs/ld/) how to arrange memory for the kernel. In more extreme cases, you can also have a linker script specify how to link files together or set output formats, but for our purposes, we only need the most basic commands.
+The [linker script](https://sourceware.org/binutils/docs/ld/Scripts.html) tells the [linker](https://sourceware.org/binutils/docs/ld/) how to arrange memory for the kernel. In more extreme cases, you can also have a linker script specify how to link files together or set output formats, but for our purposes, we only need the most basic commands. Here we will only detail the linker script for the ARM architecture, but the x86 version is functionally equivalent, and is written similarly.
 
 The first command, `ENTRY`, establishes the entry point for the kernel, which is the code the kernel will run first upon startup. This can be set to either a C function, or an assembly label, however the latter is recommended, as it is easier to perform the initial setup in assembly than in C. In our scripts, we set it to the `_start` label, which we define in `boot.s`.
 
@@ -64,6 +64,14 @@ The other sections are defined similarly, and are explained below:
  * `bss`: Holds the static or global variables with uninitialized values (are set to 0).
 
 ### boot.s
+
+This file performs initial assembly set up for the OS before jumping to the kernel proper. Here, we will only detail the `boot.s` for the ARM architecture, but the x86 version is functionally equivalent, and describes each step through comments.
+
+First, we define this section of code as the `.text.boot` section, which is added first to the .text section in the linker script. Next we define the `_start` label, which is set as the kernel's entry point in the linker. The "entry point" is the first lines of code that will be run when the OS starts.
+
+We reserve `0x8000` bytes of space for the stack by moving the stack pointer, `%sp% to that location. Since the stack grows towards lower addresses, the stack is "full" when `%sp` is at `0x8000`, and "empty" when `%sp` is at `0x0`.
+
+The next bit of code sets the bss section (uninitialized data) to zero. (TBC)
 
 ## Kernel
 
